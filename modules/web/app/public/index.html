@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Terraform MEAN Stack</title>
+
+    <style>
+
+        body{
+            margin:0;
+            background:#f4f6f9;
+            font-family:Arial,Helvetica,sans-serif;
+        }
+
+        .container{
+
+            width:800px;
+            margin:40px auto;
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+        }
+
+        h1{
+
+            text-align:center;
+
+            color:#2c3e50;
+
+        }
+
+        h2{
+
+            text-align:center;
+
+            color:green;
+
+        }
+
+        table{
+
+            width:100%;
+            border-collapse:collapse;
+            margin-top:30px;
+
+        }
+
+        td{
+
+            padding:12px;
+            border-bottom:1px solid #ddd;
+
+        }
+
+        td:first-child{
+
+            font-weight:bold;
+            width:220px;
+
+        }
+
+        footer{
+
+            margin-top:40px;
+            text-align:center;
+            color:#777;
+            font-size:14px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Terraform MEAN Stack</h1>
+
+    <h2>Servidor Operativo</h2>
+
+    <table>
+
+        <tr>
+
+            <td>Estado</td>
+
+            <td id="status"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>Servicio</td>
+
+            <td id="service"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>MongoDB Host</td>
+
+            <td id="mongodb"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>Puerto</td>
+
+            <td id="port"></td>
+
+        </tr>
+
+        <tr>
+
+            <td>Fecha</td>
+
+            <td id="timestamp"></td>
+
+        </tr>
+
+    </table>
+
+    <footer>
+
+        Proyecto de Maestría DevOps<br>
+
+        Terraform + AWS + Node.js + MongoDB + Nginx
+
+    </footer>
+
+</div>
+
+<script>
+
+async function cargar(){
+
+    const response = await fetch("/health");
+
+    const data = await response.json();
+
+    document.getElementById("status").innerHTML = data.status;
+
+    document.getElementById("service").innerHTML = data.service;
+
+    document.getElementById("mongodb").innerHTML = data.mongodb_host;
+
+    document.getElementById("port").innerHTML = data.port;
+
+    document.getElementById("timestamp").innerHTML = data.timestamp;
+
+}
+
+cargar();
+
+</script>
+
+</body>
+
+</html>

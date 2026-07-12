@@ -1,0 +1,34 @@
+{
+  "name": "terraform-mean-stack",
+  "version": "1.0.0",
+  "description": "Aplicación Node.js desplegada automáticamente mediante Terraform para demostrar un stack MEAN distribuido.",
+  "private": true,
+
+  "main": "server.js",
+
+  "scripts": {
+    "start": "node server.js"
+  },
+
+  "keywords": [
+    "terraform",
+    "aws",
+    "mean",
+    "mongodb",
+    "express",
+    "nodejs",
+    "devops"
+  ],
+
+  "author": "Martin Ramirez",
+
+  "license": "MIT",
+
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+
+  "engines": {
+    "node": ">=20"
+  }
+}
