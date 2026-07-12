@@ -16,6 +16,14 @@ output "web_public_ip" {
 }
 
 ###############################################################
+# DNS del balanceador de carga
+###############################################################
+output "load_balancer_dns_name" {
+  description = "DNS del balanceador de carga público."
+  value       = aws_lb.web.dns_name
+}
+
+###############################################################
 # DNS público del servidor Web
 ###############################################################
 output "web_public_dns" {

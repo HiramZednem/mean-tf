@@ -9,6 +9,14 @@
 ###############################################################
 
 ###############################################################
+# ID del Security Group del balanceador
+###############################################################
+output "alb_sg_id" {
+  description = "Identificador del Security Group utilizado por el balanceador de carga."
+  value       = aws_security_group.alb.id
+}
+
+###############################################################
 # ID del Security Group del servidor Web
 ###############################################################
 output "web_sg_id" {

@@ -9,6 +9,49 @@
 ###############################################################
 
 ###############################################################
+# Security Group del balanceador de carga
+###############################################################
+
+resource "aws_security_group" "alb" {
+  name        = "${var.project_name}-alb-sg"
+  description = "Security Group del balanceador de carga"
+  vpc_id      = var.vpc_id
+
+  ingress {
+    description = "HTTP"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = [
+      "0.0.0.0/0"
+    ]
+  }
+
+  ingress {
+    description = "HTTPS"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = [
+      "0.0.0.0/0"
+    ]
+  }
+
+  egress {
+    from_port = 0
+    to_port   = 0
+    protocol  = "-1"
+    cidr_blocks = [
+      "0.0.0.0/0"
+    ]
+  }
+
+  tags = {
+    Name = "${var.project_name}-alb-sg"
+  }
+}
+
+###############################################################
 # Security Group del servidor Web
 ###############################################################
 
@@ -34,6 +77,17 @@ resource "aws_security_group" "web" {
       "0.0.0.0/0"
     ]
   }
+
+  ingress {
+    description = "HTTP desde el balanceador"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    security_groups = [
+      aws_security_group.alb.id
+    ]
+  }
+
   ingress {
     description = "HTTPS"
     from_port   = 443
