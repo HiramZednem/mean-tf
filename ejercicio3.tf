@@ -20,7 +20,7 @@ data "aws_ami" "ubuntu_ejercicio3" {
   }
 }
 ###############################################################
-Instancia de cómputo dedicada a Apache para el Ejercicio 3
+Instancia de cómputo dedicada a Apache 
 ###############################################################
 
 
