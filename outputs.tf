@@ -54,3 +54,11 @@ output "mongodb_security_group" {
   description = "ID del Security Group de MongoDB."
   value       = module.security.mongodb_sg_id
 }
+
+###############################################################
+# URL de Acceso para el Ejercicio 3
+###############################################################
+output "dns_balanceador_ejercicio3" {
+  description = "Dirección web pública (DNS) asignada al balanceador de Apache del Ejercicio 3"
+  value       = aws_lb.alb_ejercicio3.dns_name
+}
